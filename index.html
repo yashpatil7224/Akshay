@@ -3,30 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akshay & Nikita — Wedding Invitation</title>
+  <title>Akshay &amp; Nikita — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #0d090a;
-      --bg-card: rgba(34, 18, 20, 0.78);
+      --bg-dark: #090809;
+      --bg-card: rgba(24, 15, 17, 0.84);
       --gold: #f5c96b;
-      --gold-bright: #ffe59e;
-      --gold-dim: rgba(245, 201, 107, 0.25);
+      --gold-bright: #ffe699;
+      --gold-dim: rgba(245, 201, 107, 0.28);
       --cream: #fff6e5;
       --text-muted: #d6c3b3;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-dark);
@@ -35,14 +28,13 @@
       overflow-x: hidden;
     }
 
-    /* ---------- INTRO COUNTDOWN OVERLAY (Like the uploaded video) ---------- */
+    /* ---------- CINEMATIC 10->1 INTRO OVERLAY (Matches Uploaded Video) ---------- */
     #intro-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #1f1410 0%, #070506 75%);
+      background: #080708;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       transition: opacity 0.9s ease, visibility 0.9s ease;
@@ -61,96 +53,179 @@
       height: 100%;
     }
 
-    .intro-content {
+    .hud-tag {
+      position: absolute;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.65rem, 1.3vw, 0.85rem);
+      letter-spacing: 0.18em;
+      color: rgba(245, 201, 107, 0.72);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .hud-tl { top: 24px; left: 28px; }
+    .hud-tr { top: 24px; right: 28px; text-align: right; }
+
+    .intro-stage {
       position: relative;
       z-index: 2;
       text-align: center;
       pointer-events: none;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    #countdown-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     #countdown-number {
       font-family: 'Cinzel', serif;
-      font-size: clamp(6rem, 18vw, 12rem);
+      font-size: clamp(6.5rem, 20vw, 13.5rem);
       font-weight: 800;
+      line-height: 1;
       color: var(--gold-bright);
       text-shadow:
-        0 0 25px rgba(245, 201, 107, 0.85),
-        0 0 60px rgba(245, 201, 107, 0.5),
-        0 0 110px rgba(255, 180, 70, 0.35);
-      animation: pulseNum 0.8s ease-out;
+        0 0 24px rgba(255, 215, 115, 0.95),
+        0 0 65px rgba(245, 185, 70, 0.65),
+        0 0 120px rgba(255, 165, 45, 0.45);
+      transform-origin: center;
     }
 
-    @keyframes pulseNum {
-      0% { transform: scale(1.35); opacity: 0.2; }
-      50% { transform: scale(0.96); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .intro-sub {
+    #countdown-reflect {
       font-family: 'Cinzel', serif;
-      letter-spacing: 0.35em;
-      font-size: clamp(0.85rem, 2vw, 1.15rem);
+      font-size: clamp(6.5rem, 20vw, 13.5rem);
+      font-weight: 800;
+      line-height: 0.75;
+      color: rgba(255, 215, 115, 0.22);
+      transform: scaleY(-0.52);
+      filter: blur(5px);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 85%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 85%);
+      user-select: none;
+      margin-top: -10px;
+    }
+
+    #emblem-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    }
+
+    #emblem-wrap.show {
+      display: flex;
+      animation: emblemIn 0.7s ease-out forwards;
+    }
+
+    #emblem-wrap.slide-out {
+      transform: translateX(-45vw) scale(0.85);
+      opacity: 0;
+    }
+
+    @keyframes emblemIn {
+      0% { transform: scale(0.75); opacity: 0; filter: blur(8px); }
+      100% { transform: scale(1); opacity: 1; filter: blur(0); }
+    }
+
+    .emblem-mono {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-shadow: 0 0 35px rgba(245, 201, 107, 0.85);
+    }
+
+    .emblem-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      color: var(--cream);
+      text-shadow: 0 0 25px rgba(245, 201, 107, 0.5);
+      margin-top: 4px;
+    }
+
+    .emblem-sub {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.32em;
+      font-size: clamp(0.75rem, 1.8vw, 1.05rem);
       color: var(--gold);
-      margin-top: 12px;
+      margin-top: 10px;
       text-transform: uppercase;
     }
 
-    #skip-intro {
+    .intro-controls {
       position: absolute;
-      bottom: 32px;
-      right: 32px;
-      z-index: 3;
-      background: rgba(245, 201, 107, 0.12);
+      bottom: 28px;
+      right: 28px;
+      z-index: 4;
+      display: flex;
+      gap: 12px;
+    }
+
+    .intro-btn {
+      background: rgba(245, 201, 107, 0.14);
       border: 1px solid var(--gold);
       color: var(--gold-bright);
-      padding: 10px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-family: 'Poppins', sans-serif;
       font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
+      backdrop-filter: blur(8px);
       transition: background 0.25s, transform 0.2s;
     }
 
-    #skip-intro:hover {
-      background: rgba(245, 201, 107, 0.28);
+    .intro-btn:hover {
+      background: rgba(245, 201, 107, 0.3);
       transform: translateY(-2px);
     }
 
-    /* ---------- MAIN WEBSITE ---------- */
-    .bg-particles {
+    /* ---------- MAIN WEBSITE (Reveals sliding in like the video!) ---------- */
+    #main-site {
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    }
+
+    #main-site.pre-reveal {
+      transform: translateX(18vw) scale(0.94);
+      opacity: 0;
+    }
+
+    .bg-ambient {
       position: fixed;
       inset: 0;
       z-index: -1;
       background:
         radial-gradient(circle at 20% 20%, rgba(120, 35, 35, 0.22), transparent 50%),
-        radial-gradient(circle at 80% 75%, rgba(245, 201, 107, 0.12), transparent 55%),
-        #0d090a;
+        radial-gradient(circle at 80% 75%, rgba(245, 201, 107, 0.14), transparent 55%),
+        #090809;
     }
 
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(12px);
-      background: rgba(13, 9, 10, 0.8);
+      backdrop-filter: blur(14px);
+      background: rgba(10, 8, 9, 0.85);
       border-bottom: 1px solid var(--gold-dim);
       padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      max-width: 100%;
     }
 
     .nav-brand {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       color: var(--gold-bright);
     }
 
     .nav-links {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
     }
 
@@ -162,11 +237,9 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--gold);
-    }
+    .nav-links a:hover { color: var(--gold); }
 
-    .replay-btn {
+    .pill-btn {
       background: transparent;
       border: 1px solid var(--gold);
       color: var(--gold);
@@ -177,21 +250,19 @@
       transition: all 0.2s;
     }
 
-    .replay-btn:hover {
+    .pill-btn:hover {
       background: var(--gold);
       color: #140c0d;
     }
 
-    /* Hero */
     .hero {
-      min-height: 92vh;
+      min-height: 90vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 60px 20px;
-      position: relative;
     }
 
     .hero-tag {
@@ -207,7 +278,7 @@
       font-family: 'Great Vibes', cursive;
       font-size: clamp(3.8rem, 11vw, 7.2rem);
       color: var(--gold-bright);
-      text-shadow: 0 4px 30px rgba(245, 201, 107, 0.35);
+      text-shadow: 0 4px 32px rgba(245, 201, 107, 0.4);
       line-height: 1.15;
     }
 
@@ -232,11 +303,10 @@
       margin-top: 8px;
       color: var(--text-muted);
       font-size: 1rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    /* Live Wedding Countdown */
     .live-countdown {
       display: flex;
       gap: 16px;
@@ -251,7 +321,7 @@
       border-radius: 14px;
       padding: 16px 22px;
       min-width: 92px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     .cd-val {
@@ -269,7 +339,6 @@
       margin-top: 4px;
     }
 
-    /* Sections */
     section {
       max-width: 1100px;
       margin: 0 auto;
@@ -292,7 +361,6 @@
       margin: 0 auto 48px;
     }
 
-    /* Events Grid */
     .events-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -314,10 +382,7 @@
       border-color: var(--gold);
     }
 
-    .event-icon {
-      font-size: 2.2rem;
-      margin-bottom: 14px;
-    }
+    .event-icon { font-size: 2.2rem; margin-bottom: 14px; }
 
     .event-name {
       font-family: 'Cinzel', serif;
@@ -334,12 +399,8 @@
       margin-bottom: 6px;
     }
 
-    .event-venue {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
+    .event-venue { font-size: 0.9rem; color: var(--text-muted); }
 
-    /* Gallery */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -368,7 +429,6 @@
       border-radius: 12px;
     }
 
-    /* Venue Card */
     .venue-box {
       background: var(--bg-card);
       border: 1px solid var(--gold);
@@ -415,117 +475,138 @@
 </head>
 <body>
 
-  <!-- INTRO COUNTDOWN OVERLAY -->
+  <audio id="intro-audio" src="assets/intro_music.mp3" preload="auto"></audio>
+
+  <!-- CINEMATIC VIDEO-STYLE INTRO OVERLAY -->
   <div id="intro-overlay">
     <canvas id="intro-canvas"></canvas>
-    <div class="intro-content">
-      <div id="countdown-number">5</div>
-      <div class="intro-sub">Akshay &amp; Nikita</div>
+
+    <div class="hud-tag hud-tl">02.01.2027 MEHENDI<br>03.01.2027 HALDI</div>
+    <div class="hud-tag hud-tr">04.01.2027 MARRIAGE<br>SAVDA VENUE</div>
+
+    <div class="intro-stage">
+      <div id="countdown-wrap">
+        <div id="countdown-number">10</div>
+        <div id="countdown-reflect">10</div>
+      </div>
+      <div id="emblem-wrap">
+        <div class="emblem-mono">A &amp; N</div>
+        <div class="emblem-names">Akshay &amp; Nikita</div>
+        <div class="emblem-sub">Save The Date &bull; 4 Jan 2027 &bull; Savda</div>
+      </div>
     </div>
-    <button id="skip-intro">Skip Intro →</button>
+
+    <div class="intro-controls">
+      <button class="intro-btn" id="sound-btn">🔊 Enable Sound</button>
+      <button class="intro-btn" id="skip-intro">Skip Intro →</button>
+    </div>
   </div>
 
-  <div class="bg-particles"></div>
+  <div class="bg-ambient"></div>
 
-  <!-- NAVIGATION -->
-  <nav>
-    <div class="nav-brand">Akshay &amp; Nikita</div>
-    <div class="nav-links">
-      <a href="#events">Events</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#venue">Venue</a>
-      <button class="replay-btn" id="replay-btn">Replay Intro</button>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <header class="hero">
-    <div class="hero-tag">Save The Date</div>
-    <h1 class="hero-names">
-      Akshay <span class="hero-amp">&amp;</span> Nikita
-    </h1>
-    <div class="hero-date">4 January 2027</div>
-    <div class="hero-venue">Savda, Maharashtra</div>
-
-    <div class="live-countdown" id="live-countdown">
-      <div class="cd-box"><div class="cd-val" id="cd-days">--</div><div class="cd-lbl">Days</div></div>
-      <div class="cd-box"><div class="cd-val" id="cd-hours">--</div><div class="cd-lbl">Hours</div></div>
-      <div class="cd-box"><div class="cd-val" id="cd-mins">--</div><div class="cd-lbl">Minutes</div></div>
-      <div class="cd-box"><div class="cd-val" id="cd-secs">--</div><div class="cd-lbl">Seconds</div></div>
-    </div>
-  </header>
-
-  <!-- EVENTS -->
-  <section id="events">
-    <h2 class="section-title">Wedding Celebrations</h2>
-    <div class="section-divider"></div>
-    <div class="events-grid">
-      <div class="event-card">
-        <div class="event-icon">🌿</div>
-        <div class="event-name">Mehendi</div>
-        <div class="event-date">2 January 2027</div>
-        <div class="event-venue">Venue: Savda</div>
+  <div id="main-site" class="pre-reveal">
+    <nav>
+      <div class="nav-brand">Akshay &amp; Nikita</div>
+      <div class="nav-links">
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#venue">Venue</a>
+        <button class="pill-btn" id="replay-btn">▶ Replay Video Intro</button>
       </div>
-      <div class="event-card">
-        <div class="event-icon">🌼</div>
-        <div class="event-name">Haldi</div>
-        <div class="event-date">3 January 2027</div>
-        <div class="event-venue">Venue: Savda</div>
-      </div>
-      <div class="event-card">
-        <div class="event-icon">💍</div>
-        <div class="event-name">Marriage</div>
-        <div class="event-date">4 January 2027</div>
-        <div class="event-venue">Venue: Savda</div>
-      </div>
-    </div>
-  </section>
+    </nav>
 
-  <!-- GALLERY -->
-  <section id="gallery">
-    <h2 class="section-title">Our Moments</h2>
-    <div class="section-divider"></div>
-    <div class="gallery-grid">
-      <div class="photo-frame">
-        <img src="assets/photo1.jpg" alt="Akshay and Nikita Engagement Collage 1" />
-      </div>
-      <div class="photo-frame">
-        <img src="assets/photo2.jpg" alt="Akshay and Nikita Engagement Collage 2" />
-      </div>
-    </div>
-  </section>
+    <header class="hero">
+      <div class="hero-tag">Save The Date</div>
+      <h1 class="hero-names">
+        Akshay <span class="hero-amp">&amp;</span> Nikita
+      </h1>
+      <div class="hero-date">4 January 2027</div>
+      <div class="hero-venue">Savda, Maharashtra</div>
 
-  <!-- VENUE -->
-  <section id="venue">
-    <h2 class="section-title">Venue</h2>
-    <div class="section-divider"></div>
-    <div class="venue-box">
-      <h3>Savda</h3>
-      <p>
-        We warmly invite you and your family to join us in celebrating the union of
-        <strong>Akshay &amp; Nikita</strong>. Your presence and blessings will make our
-        special days unforgettable.
-      </p>
-    </div>
-  </section>
+      <div class="live-countdown">
+        <div class="cd-box"><div class="cd-val" id="cd-days">--</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-hours">--</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-mins">--</div><div class="cd-lbl">Minutes</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-secs">--</div><div class="cd-lbl">Seconds</div></div>
+      </div>
+    </header>
 
-  <footer>
-    <span>Akshay &amp; Nikita</span>
-    With Love &amp; Blessings • 2 – 4 January 2027 • Savda
-  </footer>
+    <section id="events">
+      <h2 class="section-title">Wedding Celebrations</h2>
+      <div class="section-divider"></div>
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-icon">🌿</div>
+          <div class="event-name">Mehendi</div>
+          <div class="event-date">2 January 2027</div>
+          <div class="event-venue">Venue: Savda</div>
+        </div>
+        <div class="event-card">
+          <div class="event-icon">🌼</div>
+          <div class="event-name">Haldi</div>
+          <div class="event-date">3 January 2027</div>
+          <div class="event-venue">Venue: Savda</div>
+        </div>
+        <div class="event-card">
+          <div class="event-icon">💍</div>
+          <div class="event-name">Marriage</div>
+          <div class="event-date">4 January 2027</div>
+          <div class="event-venue">Venue: Savda</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2 class="section-title">Our Moments</h2>
+      <div class="section-divider"></div>
+      <div class="gallery-grid">
+        <div class="photo-frame">
+          <img src="assets/photo1.jpg" alt="Akshay and Nikita Photo 1" />
+        </div>
+        <div class="photo-frame">
+          <img src="assets/photo2.jpg" alt="Akshay and Nikita Photo 2" />
+        </div>
+      </div>
+    </section>
+
+    <section id="venue">
+      <h2 class="section-title">Venue</h2>
+      <div class="section-divider"></div>
+      <div class="venue-box">
+        <h3>Savda</h3>
+        <p>
+          We warmly invite you and your family to join us in celebrating the union of
+          <strong>Akshay &amp; Nikita</strong>. Your presence and blessings will make our
+          special days unforgettable.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Akshay &amp; Nikita</span>
+      With Love &amp; Blessings &bull; 2 – 4 January 2027 &bull; Savda
+    </footer>
+  </div>
 
   <script>
-    // ---------- INTRO CANVAS ANIMATION (Golden Waves + Particles) ----------
     const overlay = document.getElementById('intro-overlay');
+    const mainSite = document.getElementById('main-site');
     const canvas = document.getElementById('intro-canvas');
     const ctx = canvas.getContext('2d');
+    const cdWrap = document.getElementById('countdown-wrap');
     const numEl = document.getElementById('countdown-number');
+    const refEl = document.getElementById('countdown-reflect');
+    const emblemWrap = document.getElementById('emblem-wrap');
     const skipBtn = document.getElementById('skip-intro');
     const replayBtn = document.getElementById('replay-btn');
+    const soundBtn = document.getElementById('sound-btn');
+    const audio = document.getElementById('intro-audio');
 
     let animId = null;
-    let countdownTimer = null;
+    let startTime = null;
+    let burstAlpha = 0;
     let particles = [];
+    let timers = [];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -535,98 +616,193 @@
     resizeCanvas();
 
     function initParticles() {
-      particles = Array.from({ length: 85 }, () => ({
+      particles = Array.from({ length: 105 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2.8 + 1,
-        vx: (Math.random() - 0.5) * 0.8,
-        vy: -(Math.random() * 1.4 + 0.4),
+        r: Math.random() * 2.8 + 0.9,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -(Math.random() * 1.5 + 0.4),
         phase: Math.random() * Math.PI * 2
       }));
     }
 
-    function drawIntro(time) {
-      const t = time * 0.001;
+    function drawPerspectiveGrid() {
+      const w = canvas.width, h = canvas.height;
+      const horizonY = h * 0.62;
+      const vpX = w * 0.5, vpY = h * 0.45;
+
+      // Dark center radial glow
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.46, 20, w * 0.5, h * 0.46, Math.max(w, h) * 0.55);
+      grad.addColorStop(0, 'rgba(65, 45, 22, 0.45)');
+      grad.addColorStop(1, 'rgba(8, 7, 8, 0.98)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, horizonY, w, h - horizonY);
+      ctx.clip();
+
+      ctx.strokeStyle = 'rgba(180, 140, 75, 0.18)';
+      ctx.lineWidth = 1;
+      for (let i = -14; i <= 14; i++) {
+        ctx.beginPath();
+        ctx.moveTo(vpX, vpY);
+        ctx.lineTo(vpX + i * 150, h);
+        ctx.stroke();
+      }
+      for (let k = 1; k <= 12; k++) {
+        const frac = Math.pow(k / 12, 1.8);
+        const y = horizonY + frac * (h - horizonY);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawFrame(ts) {
+      if (!startTime) startTime = ts;
+      const t = (ts - startTime) * 0.001;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Golden flowing waves
-      for (let w = 0; w < 3; w++) {
+      drawPerspectiveGrid();
+
+      // Multi-strand glowing golden-white waves (just like the video)
+      for (let idx = 0; idx < 5; idx++) {
         ctx.beginPath();
-        const amp = 45 + w * 24;
-        const freq = 0.0035 + w * 0.001;
-        const yBase = canvas.height * 0.5 + (w - 1) * 30;
+        const amp = 42 + idx * 14;
+        const freq = 0.0032 + idx * 0.00045;
+        const phase = t * (2.6 + idx * 0.28) + idx * 0.6;
+        const yOff = canvas.height * 0.48 + Math.sin(t * 1.1 + idx) * 18;
         for (let x = 0; x <= canvas.width; x += 18) {
-          const y = yBase + Math.sin(x * freq + t * (2.2 + w * 0.4)) * amp;
+          const y = yOff + Math.sin(x * freq + phase) * amp;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(245, 201, 107, ${0.35 - w * 0.09})`;
-        ctx.lineWidth = 3 - w * 0.7;
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = idx === 2 ? 'rgba(255, 250, 225, 0.9)' : 'rgba(245, 190, 75, 0.85)';
+        ctx.strokeStyle = idx === 2 ? 'rgba(255, 248, 220, 0.85)' : `rgba(245, 195, 85, ${0.42 - idx * 0.05})`;
+        ctx.lineWidth = idx === 2 ? 2.2 : (idx === 1 || idx === 3 ? 2.8 : 1.3);
         ctx.stroke();
       }
+      ctx.shadowBlur = 0;
 
-      // Glowing particles
+      // Golden particles
       for (const p of particles) {
         p.x = (p.x + p.vx + canvas.width) % canvas.width;
         p.y = (p.y + p.vy + canvas.height) % canvas.height;
-        const alpha = 0.4 + 0.5 * Math.sin(t * 4 + p.phase);
+        const alpha = 0.35 + 0.55 * Math.sin(t * 5 + p.phase);
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 224, 130, ${alpha})`;
+        ctx.fillStyle = `rgba(255, 220, 125, ${alpha})`;
         ctx.fill();
       }
 
-      animId = requestAnimationFrame(drawIntro);
+      // Starburst explosion flash
+      if (burstAlpha > 0.01) {
+        const bg = ctx.createRadialGradient(
+          canvas.width * 0.5, canvas.height * 0.46, 5,
+          canvas.width * 0.5, canvas.height * 0.46, canvas.width * 0.48
+        );
+        bg.addColorStop(0, `rgba(255, 245, 200, ${burstAlpha})`);
+        bg.addColorStop(0.35, `rgba(245, 195, 85, ${burstAlpha * 0.65})`);
+        bg.addColorStop(1, 'rgba(245, 195, 85, 0)');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        burstAlpha *= 0.91;
+      }
+
+      animId = requestAnimationFrame(drawFrame);
+    }
+
+    function clearAllTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
     }
 
     function endIntro() {
+      clearAllTimers();
       overlay.classList.add('hidden');
-      if (countdownTimer) clearInterval(countdownTimer);
+      mainSite.classList.remove('pre-reveal');
       setTimeout(() => {
         if (animId) cancelAnimationFrame(animId);
-      }, 900);
+      }, 950);
     }
 
-    function startIntro() {
+    function startIntro(withSound = false) {
+      clearAllTimers();
+      mainSite.classList.add('pre-reveal');
       overlay.classList.remove('hidden');
+      cdWrap.style.display = 'flex';
+      emblemWrap.classList.remove('show', 'slide-out');
+      emblemWrap.style.display = 'none';
+      burstAlpha = 0;
+      startTime = null;
       initParticles();
-      if (animId) cancelAnimationFrame(animId);
-      animId = requestAnimationFrame(drawIntro);
 
-      let count = 5;
-      numEl.textContent = count;
-      if (countdownTimer) clearInterval(countdownTimer);
-      countdownTimer = setInterval(() => {
-        count--;
-        if (count >= 1) {
-          numEl.textContent = count;
-          numEl.style.animation = 'none';
-          void numEl.offsetWidth;
-          numEl.style.animation = 'pulseNum 0.8s ease-out';
-        } else {
-          clearInterval(countdownTimer);
-          endIntro();
-        }
-      }, 850);
+      if (animId) cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(drawFrame);
+
+      if (withSound) {
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+      }
+
+      // 10 -> 1 every 620ms (matches reference video 6.2s countdown!)
+      for (let i = 0; i < 10; i++) {
+        timers.push(setTimeout(() => {
+          const val = 10 - i;
+          numEl.textContent = val;
+          refEl.textContent = val;
+        }, i * 620));
+      }
+
+      // 6.20s: Starburst & hide numbers
+      timers.push(setTimeout(() => {
+        cdWrap.style.display = 'none';
+        burstAlpha = 1.0;
+      }, 6200));
+
+      // 6.55s: Reveal Akshay & Nikita emblem
+      timers.push(setTimeout(() => {
+        emblemWrap.style.display = 'flex';
+        emblemWrap.classList.add('show');
+      }, 6550));
+
+      // 8.20s: Slide emblem left & slide website in!
+      timers.push(setTimeout(() => {
+        emblemWrap.classList.add('slide-out');
+        endIntro();
+      }, 8200));
     }
 
-    skipBtn.addEventListener('click', endIntro);
-    replayBtn.addEventListener('click', startIntro);
-    startIntro();
+    soundBtn.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || 0, 0);
+      audio.play().then(() => {
+        soundBtn.textContent = '🔊 Sound Playing';
+      }).catch(() => {});
+    });
 
-    // ---------- LIVE WEDDING COUNTDOWN (4 Jan 2027) ----------
+    skipBtn.addEventListener('click', () => {
+      audio.pause();
+      endIntro();
+    });
+
+    replayBtn.addEventListener('click', () => startIntro(true));
+
+    // Start immediately on load
+    startIntro(false);
+
+    // Live Wedding Countdown to 4 Jan 2027
     const targetDate = new Date('2027-01-04T09:00:00+05:30').getTime();
     function updateLiveCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, targetDate - now);
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-      document.getElementById('cd-days').textContent = d;
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
     updateLiveCountdown();
     setInterval(updateLiveCountdown, 1000);
