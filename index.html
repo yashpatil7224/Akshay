@@ -664,72 +664,83 @@
       cursor: pointer;
     }
 
-    /* RSVP Card */
-    .rsvp-box {
-      background: rgba(255,255,255,0.48);
-      border: 1px solid rgba(110,100,88,0.28);
-      border-radius: 18px;
-      padding: 28px 22px;
-      max-width: 420px;
-      margin: 0 auto;
-      text-align: left;
+    /* Designer & Venture Credit Card */
+    .designer-card {
+      max-width: 400px;
+      margin: 26px auto 0;
+      padding: 20px 18px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(130, 115, 95, 0.3);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
     }
-    .rsvp-label {
-      display: block;
+    .designer-credit {
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .designer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      background: rgba(255, 255, 255, 0.72);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .designer-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.2);
+    }
+    .wa-badge {
       font-family: 'Cinzel', serif;
       font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      color: var(--ink-soft);
-      margin: 14px 0 6px;
+      letter-spacing: 0.08em;
+      color: #128c7e;
+      font-weight: 700;
     }
-    .rsvp-input {
-      width: 100%;
-      background: rgba(255,255,255,0.75);
-      border: 1px solid rgba(110,100,88,0.3);
-      border-radius: 8px;
-      padding: 11px 14px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      color: var(--ink);
-      outline: none;
-    }
-    .toggle-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .ventures-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(110, 100, 88, 0.2);
     }
-    .pill-choice {
-      border: 1px solid rgba(90,82,72,0.35);
-      background: rgba(255,255,255,0.55);
-      padding: 10px;
-      border-radius: 8px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      cursor: pointer;
-      text-align: center;
-    }
-    .pill-choice.active {
-      background: #23201d;
-      color: #fff;
-      border-color: #23201d;
-    }
-    .guest-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .rsvp-submit {
-      width: 100%;
-      margin-top: 20px;
-      background: #23201d;
-      color: #f6efe2;
-      border: none;
-      border-radius: 8px;
-      padding: 14px;
+    .venture-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(110, 100, 88, 0.2);
       font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      cursor: pointer;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .dropzyy-logo {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+    .algentix-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #1d2230;
     }
 
     /* Footer */
@@ -975,42 +986,31 @@
       </div>
     </section>
 
-    <!-- RSVP -->
-    <section class="section-block">
-      <div class="small-caps">Kindly Respond</div>
-      <h2 class="section-heading">Will you join us?</h2>
-
-      <form class="rsvp-box" id="rsvp-form">
-        <label class="rsvp-label" for="guest-name">YOUR NAME</label>
-        <input class="rsvp-input" id="guest-name" type="text" placeholder="e.g. Yash Patil" required />
-
-        <label class="rsvp-label">ATTENDING</label>
-        <div class="toggle-row">
-          <button type="button" class="pill-choice active" data-att="Joyfully Yes">Joyfully yes</button>
-          <button type="button" class="pill-choice" data-att="Sadly No">Sadly no</button>
-        </div>
-
-        <label class="rsvp-label">GUESTS</label>
-        <div class="guest-row">
-          <button type="button" class="pill-choice active" data-cnt="1">1</button>
-          <button type="button" class="pill-choice" data-cnt="2">2</button>
-          <button type="button" class="pill-choice" data-cnt="3">3</button>
-          <button type="button" class="pill-choice" data-cnt="4+">4+</button>
-        </div>
-
-        <label class="rsvp-label" for="guest-msg">BLESSINGS / MESSAGE (OPTIONAL)</label>
-        <input class="rsvp-input" id="guest-msg" type="text" placeholder="Wishing Akshay & Nikita a happy life!" />
-
-        <button type="submit" class="rsvp-submit">SEND RSVP ON WHATSAPP</button>
-      </form>
-    </section>
-
     <!-- FOOTER -->
     <footer>
       <div class="small-caps">With Love</div>
       <div class="footer-families">Akshay &amp; Nikita's Families</div>
       <div style="font-size:1.8rem;">🪔</div>
       <div class="small-caps" style="margin-top:12px;">2 &ndash; 4 January 2027 &bull; Savda</div>
+
+      <div class="designer-card">
+        <div class="designer-credit">INVITATION DESIGNED BY</div>
+        <a class="designer-link" target="_blank" rel="noopener" href="https://wa.me/917020447482?text=Hi%20Yash%20Patil%2C%20I%20saw%20Akshay%20%26%20Nikita%27s%20wedding%20invitation%20and%20would%20like%20to%20connect!">
+          <span>Yash Patil</span>
+          <span class="wa-badge">WhatsApp: 7020447482</span>
+        </a>
+
+        <div class="ventures-wrap">
+          <a class="venture-pill" target="_blank" rel="noopener" href="https://wa.me/917020447482?text=Hi%20Yash%2C%20reaching%20out%20regarding%20Dropzyy!">
+            <span>FOUNDER &bull;</span>
+            <img class="dropzyy-logo" src="assets/dropzyy_logo.png" alt="Dropzyy" />
+          </a>
+          <a class="venture-pill" target="_blank" rel="noopener" href="https://wa.me/917020447482?text=Hi%20Yash%2C%20reaching%20out%20regarding%20Algentix%20AI%20Automation!">
+            <span class="algentix-tag">&#9889; ALGENTIX</span>
+            <span>AI Automation Company</span>
+          </a>
+        </div>
+      </div>
     </footer>
   </main>
 
@@ -1119,33 +1119,6 @@
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox').classList.add('open');
     }
-
-    // RSVP Toggle & WhatsApp Submit
-    let attending = 'Joyfully Yes';
-    let guestCount = '1';
-    document.querySelectorAll('[data-att]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-att]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        attending = btn.dataset.att;
-      });
-    });
-    document.querySelectorAll('[data-cnt]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-cnt]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        guestCount = btn.dataset.cnt;
-      });
-    });
-    document.getElementById('rsvp-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('guest-name').value.trim();
-      const msg = document.getElementById('guest-msg').value.trim();
-      const text = encodeURIComponent(
-        `Wedding RSVP - Akshay & Nikita (Savda)\nName: ${name}\nAttending: ${attending}\nGuests: ${guestCount}${msg ? '\nMessage: ' + msg : ''}`
-      );
-      window.open(`https://wa.me/?text=${text}`, '_blank');
-    });
 
     // Floating Rose Petals Canvas
     const pCanvas = document.getElementById('petal-canvas');
