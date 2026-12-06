@@ -380,6 +380,22 @@
       font-size: 0.68rem;
       letter-spacing: 0.24em;
       color: var(--ink-soft);
+      animation: floatBounce 2.2s ease-in-out infinite;
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Pull to Reveal Scroll */
@@ -580,6 +596,11 @@
       align-items: center;
       justify-content: center;
       min-height: 290px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .festivity-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 38px rgba(0,0,0,0.28);
     }
     .card-mehendi { background: linear-gradient(155deg, #27533b 0%, #163223 100%); }
     .card-haldi   { background: linear-gradient(155deg, #b88b2e 0%, #866118 100%); }
@@ -757,6 +778,20 @@
       letter-spacing: 0.1em;
       color: var(--ink);
       text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .venture-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+    .diya-glow {
+      display: inline-block;
+      font-size: 1.9rem;
+      animation: diyaPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes diyaPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(245, 185, 70, 0.4)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 14px rgba(255, 195, 80, 0.9)); }
     }
     .dropzyy-logo {
       height: 30px;
@@ -1055,7 +1090,7 @@
         <strong>Akshay &amp; Nikita</strong>. Your gracious presence and blessings will make
         every moment unforgettable.
       </p>
-      <div style="font-size:1.8rem;">🪔</div>
+      <div class="diya-glow">🪔</div>
       <div class="small-caps" style="margin-top:12px;">2 &ndash; 4 January 2027 &bull; Savda</div>
 
       <div class="designer-card">
@@ -1323,6 +1358,25 @@
       requestAnimationFrame(drawPetals);
     }
     drawPetals();
+
+    // Scroll-triggered fade-up reveal for sections & cards
+    const revealTargets = document.querySelectorAll('.section-block, .designer-card');
+    revealTargets.forEach(el => el.classList.add('reveal-item'));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(el => io.observe(el));
+
+    // Gentle petal sparkle on tapping non-interactive background space
+    document.getElementById('invitation-body').addEventListener('click', e => {
+      if (e.target.closest('button, a, .story-card')) return;
+      spawnFlowerShower(e.clientX, e.clientY, 6);
+    });
   </script>
 </body>
 </html>
